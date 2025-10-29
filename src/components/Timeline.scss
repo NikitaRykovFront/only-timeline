@@ -121,12 +121,31 @@
   }
 }
 
+.event-slider-container {
+  display: flex;
+  flex-direction: column;
+}
+
 .event-slider {
   display: flex;
   margin: 56px 50px 0 0;
   align-items: center;
   &__swiper {
     margin: 0px 80px 0px;
+  }
+}
+
+// Mobile: make each slide narrower so the next slide peeks in
+@media (max-width: 600px) {
+  .event-slider {
+    &__swiper {
+      margin: 0 16px;
+
+      .swiper-slide {
+        // Make slide slightly narrower than the container so next slide is visible
+        width: calc(100% - 72px) !important;
+      }
+    }
   }
 }
 
@@ -141,5 +160,116 @@
     font-size: 20px;
     line-height: 30px;
     margin-top: 15px;
+  }
+}
+
+@media (max-width: 1439px) {
+  .content {
+    width: 320px;
+    margin: 0 auto;
+  }
+
+  .background-grid {
+    left: 0;
+  }
+
+  .grid__item {
+    &:first-child {
+      display: none;
+    }
+    &:nth-child(2) {
+      top: 293px;
+      width: calc(100% - 40px);
+      left: 0;
+      right: 0;
+    }
+  }
+
+  .timeline {
+    padding: 0 0 13px 20px;
+    border: none;
+    &__title-container {
+      padding-top: 59px;
+      max-width: 125px;
+      & h1 {
+        font-size: 20px;
+      }
+    }
+    &__title {
+      padding: 0;
+      border-left: unset;
+    }
+    &__circle {
+      display: none;
+    }
+  }
+
+  .selected-period {
+    font-size: 56px;
+    margin: 56px 0 0 0;
+    line-height: unset;
+  }
+
+  .slide-controls {
+    order: 2;
+    margin: 78px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    &__buttons {
+      gap: 8px;
+      margin-top: 10px;
+    }
+    &__dots {
+      display: flex;
+      gap: 10px;
+      & .dot {
+        background-color: $primary-color;
+        opacity: 40%;
+        width: $dot-size;
+        height: $dot-size;
+        border-radius: 50%;
+        &.active {
+          opacity: 100%;
+        }
+      }
+    }
+    &__page {
+      height: 14px;
+    }
+  }
+
+  .event-slider-container {
+    margin-top: 78px;
+  }
+
+  .event-slider {
+    margin: 0;
+    &__next {
+      display: none;
+    }
+    &__swiper {
+      margin: 0;
+    }
+  }
+
+  .event-slide {
+    &__date {
+      font-size: 16px;
+    }
+    &__desc {
+      font-size: 14px;
+      line-height: 145%;
+    }
+  }
+
+  .swiper-slide:not(.swiper-slide-active) {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 600px) {
+  .event-slider__swiper .swiper-slide {
+    width: 165px !important;
   }
 }
