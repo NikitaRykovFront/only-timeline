@@ -1,14 +1,15 @@
 import React from "react";
+import { EventSlideProps } from "../types/types";
 
-export const EventSlide: React.FC = () => {
+export const EventSlide: React.FC<EventSlideProps> = ({
+  year,
+  description,
+}) => {
   return (
     <>
       <div className="event-slide">
-        <div className="event-slide__date">2015</div>
-        <div className="event-slide__desc">
-          13 сентября — частное солнечное затмение, видимое в Южной Африке и
-          части Антарктиды
-        </div>
+        <div className="event-slide__date">{year}</div>
+        <div className="event-slide__desc">{description}</div>
       </div>
     </>
   );
