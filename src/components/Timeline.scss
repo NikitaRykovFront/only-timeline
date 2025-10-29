@@ -1,1 +1,145 @@
 @use "../styles/variables" as *;
+
+.content {
+  width: 1440px;
+  margin-left: calc((100% - 1440px) / 3 * 2);
+  margin-right: calc((100% - 1440px) / 3);
+  position: relative;
+  color: $primary-color;
+}
+
+.timeline {
+  position: relative;
+  border-left: 1px $stroke-color solid;
+  border-right: 1px $stroke-color solid;
+  padding-bottom: 104px;
+  &__circle {
+    position: absolute;
+    box-sizing: border-box;
+    width: 530px;
+    height: 530px;
+    border-radius: 50%;
+    border: 1px #d0d5e0 solid;
+    top: 215px;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+
+    & div {
+      position: absolute;
+      background-color: $primary-color;
+      width: $dot-size;
+      height: $dot-size;
+      border-radius: 50%;
+
+      top: 50%;
+      left: 50%;
+
+      @for $i from 0 through 5 {
+        $angle: (360deg / 6) * $i;
+        $radius: $circle-radius;
+
+        $x: cos($angle) * $radius - ($dot-size / 2);
+        $y: sin($angle) * $radius - ($dot-size / 2);
+
+        &:nth-child(#{$i + 1}) {
+          transform: translate(#{$x}, #{$y});
+        }
+      }
+    }
+  }
+}
+
+.background-grid {
+  width: 100%;
+  height: 100%;
+  // display: grid;
+  // grid-template-columns: repeat(2, 1fr);
+  position: absolute;
+}
+
+.grid__item {
+  &:first-child {
+    height: 100%;
+    width: 1px;
+    background: $stroke-color;
+    margin: 0 auto;
+  }
+  &:nth-child(2) {
+    position: absolute;
+    top: 480px;
+    width: 100%;
+    height: 1px;
+    background: $stroke-color;
+  }
+}
+
+.timeline__title-container {
+  display: flex;
+  color: $primary-color;
+  padding-top: 170px;
+  & h1 {
+    margin: 0;
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 120%;
+  }
+}
+
+.timeline__title {
+  padding-left: 78px;
+  max-width: 350px;
+  border-left: 5px solid transparent;
+  border-image: linear-gradient(to bottom, #3877ee, #ef5da8) 1;
+}
+
+.selected-period {
+  font-size: 200px;
+  font-weight: bold;
+  line-height: 160px;
+  width: max-content;
+  margin: 96px 0 0 217px;
+  & span:first-child {
+    color: $accent-color;
+  }
+  & span:last-child {
+    color: $secondary-color;
+  }
+  position: relative;
+  z-index: 2;
+}
+
+.slide-controls {
+  margin: 137px 0 0 78px;
+  &__page {
+    font-size: 14px;
+  }
+  &__buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+  }
+}
+
+.event-slider {
+  display: flex;
+  margin: 56px 50px 0 0;
+  align-items: center;
+  &__swiper {
+    margin: 0px 80px 0px;
+  }
+}
+
+.event-slide {
+  &__date {
+    color: $accent-color;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 25px;
+    line-height: 120%;
+  }
+  &__desc {
+    font-size: 20px;
+    line-height: 30px;
+    margin-top: 15px;
+  }
+}
