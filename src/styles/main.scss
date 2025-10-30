@@ -11,3 +11,12 @@ body {
   justify-content: center;
   position: relative;
 }
+
+.disabled {
+  opacity: 50%;
+  pointer-events: none;
+}
+
+.hidden {
+  visibility: hidden;
+}

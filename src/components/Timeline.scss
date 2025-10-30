@@ -8,21 +8,17 @@
   color: $primary-color;
 }
 
-.main-content {
-  position: relative;
-  z-index: 2;
-}
-
 .timeline {
   position: relative;
   border-left: 1px $stroke-color solid;
   border-right: 1px $stroke-color solid;
   padding-bottom: 104px;
+
   &__circle {
     position: absolute;
     box-sizing: border-box;
-    width: 530px;
-    height: 530px;
+    width: $circle-size;
+    height: $circle-size;
     border-radius: 50%;
     border: 1px #d0d5e0 solid;
     top: 215px;
@@ -30,25 +26,76 @@
     right: 0;
     margin-inline: auto;
 
-    & div {
+    & > div {
       position: absolute;
       background-color: $primary-color;
       width: $dot-size;
       height: $dot-size;
       border-radius: 50%;
-
       top: 50%;
       left: 50%;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: width 1.5s ease, height 1.5s ease, background-color 1.5s ease,
+        border 1.5s ease;
+      border: 1px solid transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+
+      &:hover:not(.active) {
+        width: 56px;
+        height: 56px;
+        background-color: transparent;
+        border: 1px #929aa9 solid;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .dot-number {
+          opacity: 1;
+        }
+      }
 
       @for $i from 0 through 5 {
         $angle: (360deg / 6) * $i;
         $radius: $circle-radius;
 
-        $x: cos($angle) * $radius - ($dot-size / 2);
-        $y: sin($angle) * $radius - ($dot-size / 2);
-
         &:nth-child(#{$i + 1}) {
-          transform: translate(#{$x}, #{$y});
+          transform: rotate(#{$angle})
+            translate(#{$radius})
+            rotate(-#{$angle})
+            translate(-50%, -50%);
+        }
+      }
+
+      .dot-number {
+        color: $primary-color;
+        font-size: 20px;
+        font-weight: 400;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        position: absolute;
+        width: 56px;
+        height: 56px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      &.active {
+        width: 56px;
+        height: 56px;
+        background-color: unset;
+        border: 1px #929aa9 solid;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .dot-number {
+          opacity: 1;
         }
       }
     }
@@ -58,9 +105,8 @@
 .background-grid {
   width: 100%;
   height: 100%;
-  // display: grid;
-  // grid-template-columns: repeat(2, 1fr);
   position: absolute;
+  pointer-events: none;
 }
 
 .grid__item {
@@ -104,6 +150,8 @@
   line-height: 160px;
   width: max-content;
   margin: 96px 0 0 217px;
+  letter-spacing: -2px;
+  pointer-events: none;
   & span:first-child {
     color: $accent-color;
   }
@@ -133,21 +181,19 @@
 
 .event-slider {
   display: flex;
-  margin: 56px 50px 0 0;
+  margin: 56px 50px 0;
   align-items: center;
   &__swiper {
     margin: 0px 80px 0px;
   }
 }
 
-// Mobile: make each slide narrower so the next slide peeks in
 @media (max-width: 600px) {
   .event-slider {
     &__swiper {
       margin: 0 16px;
 
       .swiper-slide {
-        // Make slide slightly narrower than the container so next slide is visible
         width: calc(100% - 72px) !important;
       }
     }
@@ -217,7 +263,7 @@
 
   .slide-controls {
     order: 2;
-    margin: 78px 0 0;
+    margin: 0;
     display: flex;
     align-items: center;
     gap: 38px;
@@ -246,11 +292,16 @@
 
   .event-slider-container {
     margin-top: 78px;
+    height: 238px;
+    justify-content: space-between;
   }
 
   .event-slider {
     margin: 0;
     &__next {
+      display: none;
+    }
+    &__prev {
       display: none;
     }
     &__swiper {
