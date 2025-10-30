@@ -1,5 +1,5 @@
 import React from "react";
-import { EventSlideProps } from "../types/types";
+import { EventSlideProps } from "../types/timeline.types";
 
 export const EventSlide: React.FC<EventSlideProps> = ({
   year,
