@@ -1,6 +1,10 @@
 {
   "name": "only-timeline",
   "version": "1.0.0",
+  "sideEffects": [
+    "*.scss",
+    "*.css"
+  ],
   "scripts": {
     "start": "webpack serve --mode development",
     "build": "webpack --mode production",

@@ -1,6 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import "swiper/css";
-import "swiper/css/navigation";
 import "./Timeline.scss";
 import { Swiper as SwiperType } from "swiper/types";
 import { useWindowSize } from "../hooks/useWindowSize";
@@ -10,10 +8,10 @@ import { useYearAnimation } from "../hooks/useYearAnimation";
 import { useTimeline } from "../context/TimelineContext";
 import { CircleNavigation } from "./CircleNavigation";
 import { YearDisplay } from "./YearDisplay";
-import { EventSlider } from "./EventSlider";
+const EventSlider = React.lazy(() => import("./EventSlider"));
 import { SlideControls } from "./SlideControls";
 import { NavigationArrow } from "./NavigationArrow";
-import gsap from "gsap";
+const gsapModuleRef = { current: null as any };
 
 export const Timeline: React.FC = () => {
   const [width] = useWindowSize();
@@ -38,20 +36,29 @@ export const Timeline: React.FC = () => {
   useEffect(() => {
     initRotation(data.periods.length);
     initYears(selectedPeriod.period.start, selectedPeriod.period.end);
+    rotateToIndex(selectedPeriod.currentIndex, data.periods.length);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const getGsap = async () => {
+    if (gsapModuleRef.current) return gsapModuleRef.current;
+    const mod = await import("gsap");
+    gsapModuleRef.current = mod.default || mod;
+    return gsapModuleRef.current;
+  };
 
   const fadeAnimation = () => {
     if (!mobileDataRef.current) return;
-
-    gsap.to(mobileDataRef.current, {
-      opacity: 0,
-      duration: 0.5,
-      onComplete: () => {
-        gsap.to(mobileDataRef.current, {
-          opacity: 1,
-          duration: 0.5,
-        });
-      },
+    getGsap().then((gsap) => {
+      gsap.to(mobileDataRef.current, {
+        opacity: 0,
+        duration: 0.5,
+        onComplete: () => {
+          gsap.to(mobileDataRef.current, {
+            opacity: 1,
+            duration: 0.5,
+          });
+        },
+      });
     });
   };
 
@@ -138,11 +145,17 @@ export const Timeline: React.FC = () => {
               </div>
             }
 
-            <EventSlider
-              events={selectedPeriod.period.events}
-              onSwiperInit={handleSwiperInit}
-              onSlideChange={handleSlideChange}
-            />
+            <React.Suspense
+              fallback={
+                <div className="event-slider__loading">Загрузка...</div>
+              }
+            >
+              <EventSlider
+                events={selectedPeriod.period.events}
+                onSwiperInit={handleSwiperInit}
+                onSlideChange={handleSlideChange}
+              />
+            </React.Suspense>
 
             {
               <div

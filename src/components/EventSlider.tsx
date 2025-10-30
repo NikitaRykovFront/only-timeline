@@ -1,11 +1,13 @@
 import React from "react";
+import "swiper/css";
+import "swiper/css/navigation";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EventSlide } from "./EventSlide";
 import { EventSliderProps } from "../types/timeline.types";
 import { BREAKPOINTS, SWIPER_CONFIG } from "../constants/timeline.constants";
 import { useWindowSize } from "../hooks/useWindowSize";
 
-export const EventSlider: React.FC<EventSliderProps> = ({
+const EventSlider: React.FC<EventSliderProps> = ({
   events,
   onSwiperInit,
   onSlideChange,
@@ -33,3 +35,5 @@ export const EventSlider: React.FC<EventSliderProps> = ({
     </Swiper>
   );
 };
+
+export default EventSlider;
